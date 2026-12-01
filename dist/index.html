@@ -9,11 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('vd-intro-seen'))document.documentElement.classList.add('show-intro')}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="editorial.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="intro-overlay" aria-hidden="true"><div class="intro-inner"><span class="intro-mark">V<span>.</span>D</span><span class="intro-caption">SECURITY RESEARCH · ENGINEERING</span><span class="intro-count" id="intro-count">000</span></div><span class="intro-bar"></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Vishnu Durgesh, home"><span class="brand-name">Vishnu Durgesh</span></a>
     <nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
@@ -23,10 +27,13 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <span class="hero-kicker">VISHNU DURGESH / SECURITY RESEARCHER</span>
       <div class="portrait-wrap"><img src="vishnu-original-cutout.png" alt="Vishnu Durgesh in a navy suit" fetchpriority="high"></div>
       <h1 id="hero-title" class="hero-word" aria-label="Security"><span>SEC</span><span class="outline">URI</span><span>TY</span></h1>
       <div class="hero-bottom"><span>VISHNU DURGESH S</span><span>CYBERSECURITY ENGINEER · SECURITY RESEARCHER</span><a href="https://github.com/VishnuDurgesh2709" target="_blank" rel="noopener noreferrer">GITHUB PROFILE <span aria-hidden="true">↗</span></a></div>
     </section>
+
+    <div class="marquee" aria-label="Offensive security, malware analysis, detection engineering, and hypervisor research"><div class="marquee-track"><div class="marquee-group"><span>OFFENSIVE SECURITY</span><i></i><span>MALWARE ANALYSIS</span><i></i><span>DETECTION ENGINEERING</span><i></i><span>HYPERVISOR RESEARCH</span><i></i></div><div class="marquee-group" aria-hidden="true"><span>OFFENSIVE SECURITY</span><i></i><span>MALWARE ANALYSIS</span><i></i><span>DETECTION ENGINEERING</span><i></i><span>HYPERVISOR RESEARCH</span><i></i></div></div></div>
 
     <section class="section about" id="about"><div class="section-label"><span>01 / ABOUT</span><span class="label-line"></span></div><div class="about-layout"><h2>Curious about how<br><span class="accent">systems break.</span><br>Driven to make<br>them stronger.</h2><div class="about-content"><p>I’m a cybersecurity engineer and B.Tech student in Cybersecurity & Blockchain Technology at SASTRA Deemed University. My work spans application security, malware analysis, reverse engineering, network security, and digital forensics.</p><p>I’ve worked on application security assessments at H&R Block and security research with AISH, a MeitY funded project. Across research and hands-on engineering, I focus on making attacker behavior observable and actionable.</p><a class="resume-link" href="Vishnu_Durgesh_RESUME.pdf" download>Download résumé <span aria-hidden="true">↓</span></a><div class="about-tags"><span>Offensive security</span><span>Malware analysis</span><span>Detection engineering</span><span>Network security</span></div></div></div></section>
 

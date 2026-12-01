@@ -30,3 +30,60 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     observer.observe(item);
   });
 }
+
+const motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motionEnabled) {
+  const root = document.documentElement;
+  if (root.classList.contains('show-intro')) {
+    const count = document.getElementById('intro-count');
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / 1000);
+      count.textContent = String(Math.floor(progress * 100)).padStart(3, '0');
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    try { sessionStorage.setItem('vd-intro-seen', '1'); } catch (e) {}
+    window.setTimeout(() => root.classList.remove('show-intro'), 1800);
+  }
+
+  const progressBar = document.getElementById('scroll-progress');
+  const portrait = document.querySelector('.portrait-wrap img');
+  const hero = document.querySelector('.hero');
+  let scrollFrame = 0;
+  const updateScroll = () => {
+    scrollFrame = 0;
+    const pageRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.transform = `scaleX(${Math.min(1, window.scrollY / pageRange)})`;
+    const heroProgress = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
+    portrait.style.setProperty('--portrait-y', `${Math.round(heroProgress * 90)}px`);
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
+  }, { passive: true });
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const ring = document.getElementById('cursor-ring');
+    let targetX = -100, targetY = -100, currentX = -100, currentY = -100, cursorFrame = 0;
+    const drawCursor = () => {
+      cursorFrame = 0;
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+      ring.style.left = `${currentX}px`;
+      ring.style.top = `${currentY}px`;
+      if (Math.abs(targetX - currentX) + Math.abs(targetY - currentY) > 0.6) cursorFrame = requestAnimationFrame(drawCursor);
+    };
+    document.addEventListener('pointermove', (event) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      ring.classList.add('is-active');
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(drawCursor);
+    }, { passive: true });
+    document.addEventListener('pointerover', (event) => {
+      ring.classList.toggle('is-hover', Boolean(event.target.closest('a,button')));
+    });
+    document.addEventListener('pointerleave', () => ring.classList.remove('is-active'));
+  }
+}
