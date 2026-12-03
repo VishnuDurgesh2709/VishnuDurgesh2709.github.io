@@ -15,7 +15,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('motion-ready');
-  const revealItems = document.querySelectorAll('.section-label, .section h2, .about-content, .project-card, .timeline-item, .contact-actions');
+  const revealItems = document.querySelectorAll('.section-label, .section h2, .about-content, .project-card, .timeline-item, .ctf-feature, .contact-actions');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -33,20 +33,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 const motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionEnabled) {
-  const root = document.documentElement;
-  if (root.classList.contains('show-intro')) {
-    const count = document.getElementById('intro-count');
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / 1000);
-      count.textContent = String(Math.floor(progress * 100)).padStart(3, '0');
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    try { sessionStorage.setItem('vd-intro-seen', '1'); } catch (e) {}
-    window.setTimeout(() => root.classList.remove('show-intro'), 1800);
-  }
-
   const progressBar = document.getElementById('scroll-progress');
   const portrait = document.querySelector('.portrait-wrap img');
   const hero = document.querySelector('.hero');
